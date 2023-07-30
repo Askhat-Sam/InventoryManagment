@@ -35,7 +35,11 @@ public class Store {
     }
 
     public void printInventory(){
-        inventory.values().forEach(System.out::println);
+//        inventory.values().forEach(System.out::println);
+        System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "LOCATION", "BARCODE", "NAME", "PART NUMBER", "SERIAL NUMBER", "DUE DATE", "STATUS");
+        System.out.println("-".repeat(150));
+        inventory.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location(), i.barcode(), i.name(), i.partNumber(), i.serialNumber(), i.dueDate(), i.Status()));
+
     }
 
 }
