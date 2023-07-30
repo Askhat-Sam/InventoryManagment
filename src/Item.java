@@ -1,3 +1,3 @@
-public record Item(Str) {
+public record Item(String name) {
 
 }
