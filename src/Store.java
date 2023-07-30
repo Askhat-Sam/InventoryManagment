@@ -1,13 +1,16 @@
+import org.w3c.dom.ls.LSOutput;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class Store {
-    private Map<Integer, Item> inventory;
+    private Map<String, Item> inventory;
     public static void main(String[] args) {
         Store myStore = new Store();
         myStore.stockStore();
+        myStore.printInventory();
     }
 
     private void stockStore(){
@@ -28,7 +31,11 @@ public class Store {
                 new Item("Main Store", "657677", "Multimeter", "R876F657588468", "8683534", "01.01.2017", "Serviceable"),
                 new Item("Tool Store", "3533455", "Torque wrench", "G45645645", "345656756", "01.01.2024", "Unserviceable")
         ));
-        items.forEach(System.out::println);
+        items.forEach(i -> inventory.put(i.barcode(), i));
+    }
+
+    public void printInventory(){
+        inventory.values().forEach(System.out::println);
     }
 
 }
