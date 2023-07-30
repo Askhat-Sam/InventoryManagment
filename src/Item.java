@@ -1,3 +1,3 @@
-public record Item(String name) {
+public record Item(String name, int id) {
 
 }
