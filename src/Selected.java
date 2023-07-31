@@ -4,14 +4,19 @@ import java.util.Map;
 
 public class Selected {
     private final LocalDate date;
-    private Map<Integer, Item> selectedItems;
+    private final Map<String, Item> selectedItems;
 
-    public Selected(LocalDate date, Map<Integer, Item> selectedItems) {
+    public Selected(LocalDate date) {
         this.date = date;
         selectedItems = new HashMap<>();
     }
 
-    public void addItem(int row){
-
+    public void addItem(String barcode, Map<String, Item> inventory){
+        selectedItems.put(barcode, inventory.get(barcode));
     }
+
+    public void printSelectedItems(){
+        selectedItems.values().forEach(System.out::println);
+    }
+
 }
