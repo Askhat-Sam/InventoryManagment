@@ -15,14 +15,18 @@ public class Store {
         Store myStore = new Store();
 
         printInventory(myStore.stockStore());
-        myStore.addItemToSelected("7682");
-        myStore.addItemToSelected("5765");
-        myStore.addItemToSelected("6576");
-        myStore.addItemToSelected("3455");
-        printInventory(myStore.selectedItems);
+//        myStore.addItemToSelected("7682");
+//        myStore.addItemToSelected("5765");
+//        myStore.addItemToSelected("6576");
+//        myStore.addItemToSelected("3455");
+//        printInventory(myStore.selectedItems);
+//
+//        myStore.removeItemToSelected("7682");
+//        printInventory(myStore.selectedItems);
 
-        myStore.removeItemToSelected("7682");
-        printInventory(myStore.selectedItems);
+        myStore.searchItem("None");
+
+
 
 
     }
@@ -45,14 +49,14 @@ public class Store {
                 new Item("Main Store", "6576", "Multimeter", "R876F657588468", "8683534", "01.01.2017", "Serviceable"),
                 new Item("Tool Store", "9971", "Torque wrench", "G45645645", "345656756", "01.01.2024", "Unserviceable")
         ));
-        items.forEach(i -> inventory.put(i.barcode(), i));
+        items.forEach(i -> inventory.put(i.barcode, i));
         return inventory;
     }
 
     public static void printInventory(Map<String, Item> inventoryMap){
         System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "LOCATION", "BARCODE", "NAME", "PART NUMBER", "SERIAL NUMBER", "DUE DATE", "STATUS");
         System.out.println("-".repeat(150));
-        inventoryMap.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location(), i.barcode(), i.name(), i.partNumber(), i.serialNumber(), i.dueDate(), i.Status()));
+        inventoryMap.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location, i.barcode, i.name, i.partNumber, i.serialNumber, i.dueDate, i.Status));
         System.out.println("-".repeat(150));
         System.out.println();
     }
@@ -74,6 +78,17 @@ public class Store {
     public void printSelectedItems(Map<String, Item> inventoryMap){
         System.out.println("-".repeat(30));
         System.out.println("SELECTED ITEMS LIST:");
+
+    }
+
+    public void searchItem(String searchText){
+        inventory.values().forEach(p -> {
+            System.out.println(p.getClass());
+
+//            System.out.println(p.barcode().equals("6546"));
+
+        });
+
 
     }
 
