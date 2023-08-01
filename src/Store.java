@@ -8,19 +8,20 @@ import java.util.Map;
 
 public class Store {
     private Map<String, Item> inventory;
+
+    private  LocalDate date;
+    private final Map<String, Item> selectedItems = new HashMap<>();
     public static void main(String[] args) {
         Store myStore = new Store();
-        myStore.stockStore();
-        myStore.printInventory();
 
-        Selected selected = new Selected(LocalDate.now());
-        selected.addItem("7682", myStore.inventory);
-        selected.addItem("5765", myStore.inventory);
+        printInventory(myStore.stockStore());
+        myStore.addItem("7682");
+        myStore.addItem("5765");
+        printInventory(myStore.selectedItems);
 
-        selected.printSelectedItems();
     }
 
-    private void stockStore(){
+    private Map<String, Item> stockStore(){
         inventory = new HashMap<>();
         List<Item> items = new ArrayList<>(List.of(
                 new Item("Main Store", "7682", "Torque wrench", "E34453345", "99564", "01.01.2024", "Serviceable"),
@@ -39,12 +40,28 @@ public class Store {
                 new Item("Tool Store", "9971", "Torque wrench", "G45645645", "345656756", "01.01.2024", "Unserviceable")
         ));
         items.forEach(i -> inventory.put(i.barcode(), i));
+        return inventory;
     }
 
-    public void printInventory(){
+    public static void printInventory(Map<String, Item> inventoryMap){
         System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "LOCATION", "BARCODE", "NAME", "PART NUMBER", "SERIAL NUMBER", "DUE DATE", "STATUS");
         System.out.println("-".repeat(150));
-        inventory.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location(), i.barcode(), i.name(), i.partNumber(), i.serialNumber(), i.dueDate(), i.Status()));
+        inventoryMap.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location(), i.barcode(), i.name(), i.partNumber(), i.serialNumber(), i.dueDate(), i.Status()));
+        System.out.println("-".repeat(150));
+        System.out.println();
+
+    }
+
+
+    public Map<String, Item> addItem(String barcode){
+        selectedItems.put(barcode, inventory.get(barcode));
+        return selectedItems;
+    }
+
+    public void printSelectedItems(Map<String, Item> inventoryMap){
+        System.out.println("-".repeat(30));
+        System.out.println("SELECTED ITEMS LIST:");
+
     }
 
 }
