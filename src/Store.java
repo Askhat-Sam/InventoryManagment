@@ -15,9 +15,15 @@ public class Store {
         Store myStore = new Store();
 
         printInventory(myStore.stockStore());
-        myStore.addItem("7682");
-        myStore.addItem("5765");
+        myStore.addItemToSelected("7682");
+        myStore.addItemToSelected("5765");
+        myStore.addItemToSelected("6576");
+        myStore.addItemToSelected("3455");
         printInventory(myStore.selectedItems);
+
+        myStore.removeItemToSelected("7682");
+        printInventory(myStore.selectedItems);
+
 
     }
 
@@ -49,14 +55,21 @@ public class Store {
         inventoryMap.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location(), i.barcode(), i.name(), i.partNumber(), i.serialNumber(), i.dueDate(), i.Status()));
         System.out.println("-".repeat(150));
         System.out.println();
-
     }
 
 
-    public Map<String, Item> addItem(String barcode){
+    public Map<String, Item> addItemToSelected(String barcode){
         selectedItems.put(barcode, inventory.get(barcode));
+        System.out.println("Item with barcode: " + barcode + " was added");
         return selectedItems;
     }
+
+    public Map<String, Item> removeItemToSelected(String barcode){
+        selectedItems.remove(barcode, inventory.get(barcode));
+        System.out.println("Item with barcode: " + barcode + " was removed");
+        return selectedItems;
+    }
+
 
     public void printSelectedItems(Map<String, Item> inventoryMap){
         System.out.println("-".repeat(30));
