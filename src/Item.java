@@ -10,7 +10,7 @@ public class Item {
     public String partNumber;
     public String serialNumber;
     public String dueDate;
-    public String Status;
+    public String status;
 
     public Item(String location, String barcode, String name, String partNumber, String serialNumber, String dueDate, String status) {
         this.location = location;
@@ -18,11 +18,12 @@ public class Item {
         this.partNumber = partNumber;
         this.serialNumber = serialNumber;
         this.dueDate = dueDate;
-        Status = status;
+        this.status = status;
     }
 
-    public void arrayOfItems(){
-
+    public ArrayList<String> arrayOfItems(){
+        ArrayList<String> list = new ArrayList<>(Arrays.asList(location, barcode, partNumber, serialNumber, dueDate, status));
+        return list;
     }
 
 }

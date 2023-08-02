@@ -1,33 +1,57 @@
 import org.w3c.dom.ls.LSOutput;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Store {
     private Map<String, Item> inventory;
-
     private  LocalDate date;
     private final Map<String, Item> selectedItems = new HashMap<>();
+
+
     public static void main(String[] args) {
         Store myStore = new Store();
 
         printInventory(myStore.stockStore());
 //        myStore.addItemToSelected("7682");
-//        myStore.addItemToSelected("5765");
-//        myStore.addItemToSelected("6576");
-//        myStore.addItemToSelected("3455");
+//
 //        printInventory(myStore.selectedItems);
 //
 //        myStore.removeItemToSelected("7682");
 //        printInventory(myStore.selectedItems);
+        myStore.initialize();
+//        myStore.searchItem("4534");
 
-        myStore.searchItem("None");
-
-
-
+        Scanner scan = new Scanner(System.in);
+        Boolean key = true;
+        while (key) {
+            String input = scan.nextLine();
+            switch (input) {
+                case "1": {
+                    System.out.println("Add barcode of item to be added into selected list:");
+                    String input1 = scan.nextLine();
+                    myStore.addItemToSelected(input1);
+                    break;
+                }
+                case "2": {
+                    System.out.println(2);
+                    break;
+                }
+                case "3": {
+                    printInventory(myStore.selectedItems);
+                    break;
+                }
+                case "4": {
+                    System.out.println(4);
+                    break;
+                }
+                case "5": {
+                    System.out.println(5);
+                    break;
+                }
+                default:  System.out.println("Default"); break;
+            }
+        }
 
     }
 
@@ -56,7 +80,7 @@ public class Store {
     public static void printInventory(Map<String, Item> inventoryMap){
         System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "LOCATION", "BARCODE", "NAME", "PART NUMBER", "SERIAL NUMBER", "DUE DATE", "STATUS");
         System.out.println("-".repeat(150));
-        inventoryMap.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location, i.barcode, i.name, i.partNumber, i.serialNumber, i.dueDate, i.Status));
+        inventoryMap.values().forEach(i -> System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", i.location, i.barcode, i.name, i.partNumber, i.serialNumber, i.dueDate, i.status));
         System.out.println("-".repeat(150));
         System.out.println();
     }
@@ -64,7 +88,7 @@ public class Store {
 
     public Map<String, Item> addItemToSelected(String barcode){
         selectedItems.put(barcode, inventory.get(barcode));
-        System.out.println("Item with barcode: " + barcode + " was added");
+        System.out.println("Item with barcode: " + barcode + " was added into selected list");
         return selectedItems;
     }
 
@@ -83,13 +107,23 @@ public class Store {
 
     public void searchItem(String searchText){
         inventory.values().forEach(p -> {
-            System.out.println(p.getClass());
-
-//            System.out.println(p.barcode().equals("6546"));
-
+//            System.out.println(p.arrayOfItems());
+            for (String i : p.arrayOfItems()){
+                if (i.equals(searchText)) {
+                    System.out.println(p.arrayOfItems());
+                    System.out.println("Found in row " + p);
+                } else {
+//                    System.out.println("Not found");
+                }
+            }
         });
+    }
 
-
+    public void initialize(){
+        System.out.println("Please choose required action");
+        System.out.println("1. Add item to selected" +
+                "\n2. Delete item from selected" +
+                "\n3. Print selected list");
     }
 
 }
